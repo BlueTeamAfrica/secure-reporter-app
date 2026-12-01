@@ -14,13 +14,16 @@ The changes to make, and the checks to run, before building the APK the reporter
 
 ### Check after the changes
 
-- `grep -rn "storage-check\|src/diagnostics\|simulateInterruptedErase\|setScreenshotBlocking\|IS_TEST_BUILD" app src` returns only `src/lib/env/testBuild.ts`, or nothing if you remove that too.
+- `grep -rn "storage-check\|src/diagnostics\|simulateInterruptedErase\|setScreenshotBlocking\|IS_TEST_BUILD" app src` returns nothing (`src/lib/env/testBuild.ts` was removed too: it had no other importers).
+- Status 2026-12-01: §1 items 1–5 done on branch `release/reporter-build` (item 5 in full: `storageDiagnostics.ts`, `kdfBenchmark.ts` + test, `getLastUnlockDurationMs` removed).
 - `npm run test:vault`, `npx tsc --noEmit` and `npm run lint` all pass, with 0 lint warnings.
 
 ## 2. Build
 
 - Profile: **`reporter`** in `eas.json`. It builds an APK with `environment: production`, no `EXPO_PUBLIC_TEST_BUILD`, and `autoIncrement` (remote version source).
 - Command: `npx eas-cli build --platform android --profile reporter`.
+- Console stripping: `babel.config.js` applies `transform-remove-console` under `env.production`; the Android release bundle step (`expo export:embed`, non-dev) sets `NODE_ENV=production` when it isn't already set. Don't set `NODE_ENV` in the `reporter` profile or in EAS variables.
+- No earlier build used this profile: every build up to `1.0.0 (2)` was `preview` (test build). Build numbers are remote and shared, so the reporter build gets N ≥ 3.
 - Do not use `production`: it builds an AAB, which can't be installed directly.
 - Before building, in EAS: delete `EXPO_PUBLIC_ATTACHMENT_RELAY_BASE`, `EXPO_PUBLIC_ATTACHMENT_RELAY_KEY` and `XPO_PUBLIC_SUPABASE_ANON_KEY`. The build log's list of loaded variables should not show them.
 

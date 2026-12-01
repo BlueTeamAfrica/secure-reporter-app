@@ -5,7 +5,6 @@ import Constants from "expo-constants";
 import { versionLabel } from "../../src/ui/versionLabel";
 import { useEffect, useState } from "react";
 import Screen from "../../src/components/layout/Screen";
-import { IS_TEST_BUILD } from "../../src/lib/env/testBuild";
 import { fmt, LANGUAGE, t } from "../../src/i18n";
 import { getRandomizeKeypadEnabled, setRandomizeKeypad } from "../../src/state/device";
 import { switchLanguageAndReload } from "../../src/state/language";
@@ -104,16 +103,7 @@ export default function SettingsScreen() {
         >
           <Text style={{ color: colors.accent, fontSize: 16, ...font("600") }}>{t().common.back}</Text>
         </Pressable>
-        {/* Test builds only: 3 s hold on the title opens the Storage check (also reachable
-            from the visible "Diagnostics" row). No hidden gestures in production builds. */}
-        <Pressable
-          onLongPress={IS_TEST_BUILD ? () => router.push("/settings/storage-check") : undefined}
-          delayLongPress={3000}
-          android_disableSound
-          style={{ alignSelf: "flex-start" }}
-        >
-          <Text style={{ color: colors.text, fontSize: 28, marginBottom: 20, ...font("700") }}>{s.title}</Text>
-        </Pressable>
+        <Text style={{ color: colors.text, fontSize: 28, marginBottom: 20, ...font("700") }}>{s.title}</Text>
 
         <Row title={s.language} hint={`${s.languageCurrent} · ${nextName}`} onPress={confirmLanguage} />
         <Row
@@ -157,10 +147,6 @@ export default function SettingsScreen() {
         </View>
 
         <Row title={s.erase} hint={s.eraseHint} onPress={go("/settings/erase")} danger />
-
-        {IS_TEST_BUILD ? (
-          <Row title={s.diagnostics} hint={s.diagnosticsHint} onPress={go("/settings/storage-check")} />
-        ) : null}
 
         <View style={{ marginTop: 18, paddingVertical: 10 }}>
           <Text style={{ color: colors.textMuted, fontSize: 12, ...font("400") }}>

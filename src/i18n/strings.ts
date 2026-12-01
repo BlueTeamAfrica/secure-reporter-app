@@ -142,8 +142,6 @@ const en = {
     keypadHint: "Shuffle key positions on the code screen.",
     erase: "Erase everything",
     eraseHint: "Remove all data from this phone.",
-    diagnostics: "Diagnostics",
-    diagnosticsHint: "Storage counts and speed test. Test builds only.",
     version: "Version {version}",
   },
   changeCode: {
@@ -360,8 +358,6 @@ const ar: Strings = {
     keypadHint: "تغيير أماكن الأرقام في شاشة الرمز.",
     erase: "مسح كل شيء",
     eraseHint: "حذف كل البيانات من هذا الهاتف.",
-    diagnostics: "التشخيص",
-    diagnosticsHint: "عدد العناصر المخزنة واختبار السرعة. لنسخ الاختبار فقط.",
     version: "الإصدار {version}",
   },
   changeCode: {

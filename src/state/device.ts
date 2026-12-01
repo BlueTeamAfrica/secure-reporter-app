@@ -15,11 +15,6 @@ import { markSessionStarted } from "./session";
 import { DEVICE_FAILED_ATTEMPTS_KEY, DEVICE_LOCKOUT_UNTIL_KEY, RANDOMIZE_KEYPAD_KEY } from "./erasePlan";
 
 
-/** Test builds show this in Diagnostics. Duration only; no PIN-dependent detail. */
-let lastUnlockDurationMs: number | null = null;
-export function getLastUnlockDurationMs() {
-  return lastUnlockDurationMs;
-}
 
 export async function isDeviceConfigured() {
   return await getVault().isInitialized();
@@ -50,9 +45,7 @@ export async function createDevicePins(realPin: string, coverPin: string) {
  */
 export async function unlockWithPin(pin: string): Promise<VaultKind | null> {
   await requireKeyDerivation();
-  const t0 = Date.now();
   const result = await getVault().unlock(pin);
-  lastUnlockDurationMs = Date.now() - t0;
   if (!result) return null;
   markSessionStarted();
   return result.kind;

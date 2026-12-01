@@ -66,7 +66,7 @@ async function redirectFor(pathname: string): Promise<"/" | "/unlock" | "/cover"
 }
 
 export default function RootLayout() {
-  // usePreventScreenCapture(); // TODO: re-enable before release
+  usePreventScreenCapture();
 
   const [fontsLoaded] = useFonts({
     Poppins_400Regular,
